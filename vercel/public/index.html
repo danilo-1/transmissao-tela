@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transmissão de tela</title>
+    <meta name="description" content="Transmita a tela do seu PC e mande o link para quem vai assistir." />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="home" class="home">
+      <h1>Transmita sua tela por um link</h1>
+      <p class="lead">Quem receber o link assiste pelo navegador, no computador ou no celular, sem instalar nada.</p>
+      <button id="start" class="big">Transmitir minha tela</button>
+      <p id="start-error" class="notice" role="status"></p>
+      <div class="options">
+        <label for="quality">Qualidade</label>
+        <select id="quality">
+          <option value="leve">Leve: 720p, 30 quadros</option>
+          <option value="padrao" selected>Padrão: 1080p, 30 quadros</option>
+          <option value="jogo">Jogo: 1080p, 60 quadros</option>
+        </select>
+        <label class="check"><input id="audio" type="checkbox" checked /> Enviar o som também</label>
+        <p class="hint">
+          No Windows, marque o som na janela de escolha da tela. Se vocês estiverem numa chamada de voz, desligue o som
+          aqui para ninguém ouvir a própria voz de volta.
+        </p>
+      </div>
+    </main>
+
+    <main id="live" class="live hidden">
+      <section class="stage">
+        <video id="preview" autoplay playsinline muted aria-label="Prévia da sua tela"></video>
+        <span id="badge" class="badge">Conectando</span>
+      </section>
+      <aside>
+        <div class="share">
+          <label for="link">Link para assistir</label>
+          <input id="link" readonly placeholder="Criando o link" />
+          <button id="copy" disabled>Copiar link</button>
+          <p class="hint">Quem tiver o link entra. Mande só para quem você conhece.</p>
+        </div>
+        <div class="people">
+          <h2>Assistindo: <span id="count">0</span></h2>
+          <p id="empty" class="hint">Ninguém entrou ainda.</p>
+          <ul id="viewers"></ul>
+          <p id="upload" class="hint"></p>
+        </div>
+      </aside>
+      <div class="bar">
+        <button id="stop" class="danger">Encerrar</button>
+        <button id="swap" class="quiet">Trocar de tela</button>
+        <select id="quality-live" aria-label="Qualidade">
+          <option value="leve">Leve: 720p, 30 quadros</option>
+          <option value="padrao" selected>Padrão: 1080p, 30 quadros</option>
+          <option value="jogo">Jogo: 1080p, 60 quadros</option>
+        </select>
+        <span id="audio-note" class="hint"></span>
+        <span id="live-status" class="notice" role="status"></span>
+      </div>
+    </main>
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

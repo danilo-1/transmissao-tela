@@ -1,0 +1,19 @@
+{
+  "name": "transmissao-tela-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transmita a tela do PC para quem tiver o link",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node e2e/run.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.10.0",
+    "ws": "^8.18.0"
+  }
+}
