@@ -72,7 +72,13 @@ export class Stage {
   setSound(on) {
     this.sound = on;
     this.layout();
-    for (const t of this.tiles.values()) t.video.play().catch(() => {});
+  }
+
+  // Sem um clique na página, o navegador não deixa tocar com som. Aí a imagem segue muda, com o botão de som.
+  play(video) {
+    video.play().catch((err) => {
+      if (err.name === 'NotAllowedError' && !video.muted) this.setSound(false);
+    });
   }
 
   layout() {
@@ -94,6 +100,7 @@ export class Stage {
       t.video.muted = !this.sound || !hears || t.muted;
       t.mute.classList.toggle('hidden', !this.sound || !hasAudio || !hears);
       t.mute.textContent = t.muted ? 'Ligar som' : 'Tirar som';
+      if (t.video.paused && t.video.srcObject) this.play(t.video);
       if (t.own) continue;
       let size = 'grande';
       if (focus) size = main ? 'grande' : 'pequena';
