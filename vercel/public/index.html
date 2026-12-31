@@ -9,19 +9,22 @@
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main id="home" class="home">
+    <main id="home" class="home hidden">
       <h1>Transmita sua tela por um link</h1>
-      <p class="lead">Quem receber o link assiste pelo navegador, no computador ou no celular, sem instalar nada.</p>
+      <p class="lead">
+        Quem receber o link assiste pelo navegador, sem instalar nada. No computador, também pode transmitir a própria
+        tela.
+      </p>
       <button id="start" class="big">Transmitir minha tela</button>
       <p id="start-error" class="notice" role="status"></p>
       <div class="options">
-        <label for="quality">Qualidade</label>
-        <select id="quality">
+        <label for="quality-home">Qualidade</label>
+        <select id="quality-home">
           <option value="leve">Leve: 720p, 30 quadros</option>
           <option value="padrao" selected>Padrão: 1080p, 30 quadros</option>
           <option value="jogo">Jogo: 1080p, 60 quadros</option>
         </select>
-        <label class="check"><input id="audio" type="checkbox" checked /> Enviar o som também</label>
+        <label class="check"><input id="audio-home" type="checkbox" checked /> Enviar o som também</label>
         <p class="hint">
           No Windows, marque o som na janela de escolha da tela. Se vocês estiverem numa chamada de voz, desligue o som
           aqui para ninguém ouvir a própria voz de volta.
@@ -29,37 +32,60 @@
       </div>
     </main>
 
-    <main id="live" class="live hidden">
-      <section class="stage">
-        <video id="preview" autoplay playsinline muted aria-label="Prévia da sua tela"></video>
-        <span id="badge" class="badge">Conectando</span>
+    <main id="room" class="room hidden">
+      <section id="stage" class="stage">
+        <div id="tiles" class="tiles"></div>
+        <div id="nobody" class="cover hidden">
+          <h1>Ninguém está transmitindo agora</h1>
+          <p>Quando alguém começar, a tela aparece aqui.</p>
+        </div>
+        <button id="sound" class="sound hidden">Ativar o som</button>
+        <div id="cover" class="cover hidden" role="status">
+          <h1 id="title"></h1>
+          <p id="detail"></p>
+          <button id="again" class="hidden">Tentar de novo</button>
+        </div>
       </section>
       <aside>
-        <div class="share">
-          <label for="link">Link para assistir</label>
+        <div id="invite" class="group hidden">
+          <label for="link">Link da sala</label>
           <input id="link" readonly placeholder="Criando o link" />
           <button id="copy" disabled>Copiar link</button>
-          <p class="hint">Quem tiver o link entra. Mande só para quem você conhece.</p>
+          <p class="hint">Quem tiver o link entra, assiste e pode transmitir. Mande só para quem você conhece.</p>
         </div>
-        <div class="people">
-          <h2>Assistindo: <span id="count">0</span></h2>
-          <p id="empty" class="hint">Ninguém entrou ainda.</p>
-          <ul id="viewers"></ul>
+        <div class="group">
+          <h2>Na sala: <span id="count">0</span></h2>
+          <ul id="people"></ul>
+        </div>
+        <div class="group">
+          <label for="name">Seu nome</label>
+          <input id="name" maxlength="30" placeholder="Convidado" autocomplete="nickname" />
+        </div>
+        <div id="settings" class="group">
+          <label for="quality">Qualidade da sua transmissão</label>
+          <select id="quality">
+            <option value="leve">Leve: 720p, 30 quadros</option>
+            <option value="padrao" selected>Padrão: 1080p, 30 quadros</option>
+            <option value="jogo">Jogo: 1080p, 60 quadros</option>
+          </select>
+          <label class="check"><input id="audio" type="checkbox" checked /> Enviar o som também</label>
           <p id="upload" class="hint"></p>
         </div>
       </aside>
       <div class="bar">
-        <button id="stop" class="danger">Encerrar</button>
-        <button id="swap" class="quiet">Trocar de tela</button>
-        <select id="quality-live" aria-label="Qualidade">
-          <option value="leve">Leve: 720p, 30 quadros</option>
-          <option value="padrao" selected>Padrão: 1080p, 30 quadros</option>
-          <option value="jogo">Jogo: 1080p, 60 quadros</option>
-        </select>
+        <button id="share" class="hidden">Transmitir minha tela</button>
+        <button id="unshare" class="danger hidden">Parar minha tela</button>
+        <button id="swap" class="quiet hidden">Trocar de tela</button>
         <span id="audio-note" class="hint"></span>
-        <span id="live-status" class="notice" role="status"></span>
+        <span id="status" class="notice" role="status"></span>
+        <span class="push"></span>
+        <span id="tip" class="hint hidden">Clique numa tela para ver grande</span>
+        <button id="all" class="quiet hidden">Ver todas</button>
+        <span id="screens" class="hint"></span>
+        <button id="full" class="quiet">Tela cheia</button>
+        <button id="end" class="quiet hidden">Encerrar sala</button>
       </div>
     </main>
-    <script type="module" src="/host.js"></script>
+    <script type="module" src="/app.js"></script>
   </body>
 </html>

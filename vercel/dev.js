@@ -13,7 +13,7 @@ export function createDevServer(options = {}) {
     const { pathname } = new URL(req.url, 'http://x');
     if (pathname === '/api/config') return config(req, res);
     let file = pathname === '/' ? '/index.html' : pathname;
-    if (/^\/s\/[\w-]+$/.test(pathname)) file = '/room.html';
+    if (/^\/s\/[\w-]+$/.test(pathname)) file = '/index.html';
     try {
       if (!/^\/[\w-]+\.\w+$/.test(file)) throw new Error('não existe');
       const body = await readFile(new URL(`./public${file}`, import.meta.url));
