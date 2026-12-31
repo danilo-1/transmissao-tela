@@ -89,6 +89,13 @@ async function join() {
   if (s.done) return;
   const ws = (s.ws = openSocket());
   let answered = false;
+  s.timers.push(
+    setTimeout(() => {
+      if (!s.done && !answered && $('title').textContent === 'Procurando a transmissão') {
+        status('Está demorando para achar a transmissão', 'Continuo tentando. Se não abrir, tente em outra rede.');
+      }
+    }, 20_000),
+  );
   const knock = () => {
     if (s.done || answered) return;
     if (Date.now() - waitingSince > WAIT_LIMIT) {
@@ -155,5 +162,7 @@ video.ondblclick = () => $('full').click();
 addEventListener('pagehide', close);
 addEventListener('pageshow', (e) => e.persisted && $('again').click());
 
-if (/^[\w-]{12}$/.test(room)) join();
+if (!window.RTCPeerConnection) {
+  finish('Este navegador não abre a transmissão', 'Abra o link no Chrome, Edge, Firefox ou Safari atualizado.');
+} else if (/^[\w-]{12}$/.test(room)) join();
 else finish('Este link não funciona', 'Confira se ele veio inteiro.');
