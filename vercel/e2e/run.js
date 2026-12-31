@@ -46,6 +46,7 @@ async function page(url, size) {
   }
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errors.push(e.message));
+  p.on('console', (m) => m.type() === 'warning' && m.text().includes('ajuste') && errors.push(m.text()));
   p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await p.goto(url);
   return p;
@@ -226,7 +227,18 @@ try {
   assert.deepEqual(errors, []);
 } catch (err) {
   for (const p of browser.contexts().flatMap((c) => c.pages())) {
-    console.error('---', (await p.innerText('body').catch(() => '')).replace(/\s+/g, ' ').slice(0, 300));
+    const sizes = await p.evaluate(() =>
+      [...document.querySelectorAll('.tile')].map((t) => [
+        t.innerText,
+        t.querySelector('video').videoWidth,
+        t.className,
+      ]),
+    );
+    console.error(
+      '---',
+      JSON.stringify(sizes),
+      (await p.innerText('body').catch(() => '')).replace(/\s+/g, ' ').slice(0, 300),
+    );
   }
   throw err;
 } finally {

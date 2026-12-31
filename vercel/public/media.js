@@ -145,17 +145,24 @@ export class Media {
     if (channel?.readyState === 'open') channel.send(size);
   }
 
+  // Um ajuste por vez: dois ao mesmo tempo fazem o navegador recusar um deles.
   async tune(c) {
-    if (c.dead || c.pc.connectionState !== 'connected') return;
-    const { scale, mbps, fps } = SIZES[c.size](QUALITY[this.quality]);
-    const params = c.senders.video.getParameters();
-    if (!params.encodings?.length) return;
-    Object.assign(params.encodings[0], {
-      scaleResolutionDownBy: scale,
-      maxBitrate: mbps * 1_000_000,
-      maxFramerate: fps,
-    });
-    await c.senders.video.setParameters(params).catch(() => {});
+    c.stale = true;
+    if (c.tuning) return;
+    c.tuning = true;
+    while (c.stale && !c.dead && c.pc.connectionState === 'connected') {
+      c.stale = false;
+      const { scale, mbps, fps } = SIZES[c.size](QUALITY[this.quality]);
+      const params = c.senders.video.getParameters();
+      if (!params.encodings?.length) break;
+      Object.assign(params.encodings[0], {
+        scaleResolutionDownBy: scale,
+        maxBitrate: mbps * 1_000_000,
+        maxFramerate: fps,
+      });
+      await c.senders.video.setParameters(params).catch((err) => console.warn('ajuste de qualidade', err));
+    }
+    c.tuning = false;
   }
 
   // Quanto envio de internet a minha transmissão pode usar agora, em Mbps.
